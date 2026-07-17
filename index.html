@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Automotive modding information retrieval system comparing BM25, dense, and hybrid retrieval." />
+    <title>Automotive Modding Information Retrieval System</title>
+    <link rel="icon" href="images/ping.png" type="image/png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="neural-network" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="name"><a href="https://bipinchowdary.github.io/" target="_blank" rel="noopener noreferrer">Bipin Chowdary</a></div>
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span aria-hidden="true">☀</span></button>
+
+      <main>
+        <h1 class="main-title glass-effect">Automotive Modding Information Retrieval System</h1>
+
+        <section class="section" aria-labelledby="info-title"><div class="info">
+          <h2 id="info-title">INFO</h2>
+          <p>This course-project system compares sparse, dense, and hybrid retrieval for automotive modification, fitment, installation, and troubleshooting questions. The supplied notebook, report, corpus, judgments, run files, and metric summaries provide a reproducible evidence set for the comparisons shown here.</p>
+        </div></section>
+
+        <section class="section" aria-labelledby="question-title"><div class="info">
+          <h2 id="question-title">RESEARCH QUESTION</h2>
+          <p>How do exact lexical matching, semantic embedding retrieval, and sparse-dense rank fusion behave on the same automotive-domain corpus and judged query set, especially when questions mix precise part terminology with descriptive troubleshooting language?</p>
+        </div></section>
+
+        <section class="section" aria-labelledby="corpus-title"><div class="info">
+          <h2 id="corpus-title">CORPUS AND RELEVANCE JUDGMENTS</h2>
+          <p>The supplied data files contain a 693-document corpus, 10 evaluation queries, and 200 graded relevance judgments. Every document has a distinct identifier and text field. All three retrieval methods use the same queries and judgments, enabling a direct comparison within this limited evaluation set.</p>
+        </div></section>
+
+        <section class="section" aria-labelledby="pipeline-title"><div class="info">
+          <h2 id="pipeline-title">RETRIEVAL PIPELINE</h2>
+          <p>The notebook standardizes corpus text, preserves document identifiers, creates sparse and dense representations, produces ranked candidate lists, fuses rankings for the hybrid method, and evaluates each run using Precision at 10 (P@10) and normalized Discounted Cumulative Gain at 10 (nDCG@10).</p>
+        </div></section>
+
+        <section class="section" aria-labelledby="bm25-title"><div class="info">
+          <h2 id="bm25-title">BM25 RETRIEVAL</h2>
+          <p>BM25 is the sparse lexical baseline. It rewards term matches while accounting for term frequency and document length, which is useful when queries contain exact part names, fitment values, installation terms, or troubleshooting phrases that also appear in relevant documents.</p>
+        </div></section>
+
+        <section class="section" aria-labelledby="dense-title"><div class="info">
+          <h2 id="dense-title">DENSE RETRIEVAL</h2>
+          <p>The dense branch encodes documents and queries with the <em>sentence-transformers/all-MiniLM-L6-v2</em> model, normalizes the vectors, and uses FAISS nearest-neighbor search. This can retrieve semantically related text with less exact overlap, but the evaluated configuration did not outperform BM25 overall.</p>
+        </div></section>
+
+        <section class="section" aria-labelledby="hybrid-title"><div class="info">
+          <h2 id="hybrid-title">HYBRID RETRIEVAL</h2>
+          <p>The hybrid branch uses Reciprocal Rank Fusion to combine BM25 and dense rank positions without treating their raw scores as directly comparable. It provided complementary value for some individual queries but ranked below BM25 on the average metrics.</p>
+        </div></section>
+
+        <section class="section" aria-labelledby="results-title"><div class="info">
+          <h2 id="results-title">EVALUATION RESULTS</h2>
+          <div class="table-wrap glass-effect">
+            <table>
+              <caption class="caption">Average verified performance across 10 queries</caption>
+              <thead><tr><th scope="col">Method</th><th scope="col">P@10</th><th scope="col">nDCG@10</th><th scope="col">Queries won by nDCG@10</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">BM25</th><td>0.46</td><td>0.3858</td><td>6</td></tr>
+                <tr><th scope="row">Hybrid RRF</th><td>0.39</td><td>0.2748</td><td>2</td></tr>
+                <tr><th scope="row">Dense</th><td>0.20</td><td>0.1841</td><td>2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>BM25 performed best overall on this corpus and judged query set. Dense retrieval is newer, but the measured result does not support describing it as superior. Hybrid retrieval ranked second by the reported averages.</p>
+          <div class="image-container glass-effect"><img src="images/retrieval-results.png" alt="Verified comparison chart showing BM25 ahead of hybrid RRF and dense retrieval on average P at 10 and nDCG at 10" /></div>
+        </div></section>
+
+        <section class="section" aria-labelledby="failure-title"><div class="info">
+          <h2 id="failure-title">FAILURE ANALYSIS</h2>
+          <p>BM25 benefited from direct terminology but could rank lexically similar nonrelevant documents highly. Dense retrieval sometimes captured semantic intent yet also returned broadly related text without enough technical specificity. Hybrid fusion could combine useful partial signals, but it could also promote errors contributed by either branch. Query-level results varied: BM25 led 6 queries, while dense and hybrid each led 2.</p>
+          <div class="image-container glass-effect"><img src="images/query-comparison.png" alt="Verified relative retrieval score comparison from the automotive information retrieval outputs" /></div>
+        </div></section>
+
+        <section class="section" aria-labelledby="limits-title"><div class="info">
+          <h2 id="limits-title">LIMITATIONS</h2>
+          <p>The conclusions are limited to 693 documents, 10 queries, 200 judgments, one embedding model, one BM25 configuration, and one RRF setup. The evaluation does not prove general performance across all vehicles, modification topics, user language, or larger collections. Future work would require broader judgments, metadata and filtering studies, and controlled tuning on separate development and test sets.</p>
+        </div></section>
+
+        <section class="section" aria-labelledby="links-title"><div class="info">
+          <h2 id="links-title">PROJECT LINKS</h2>
+          <p>No public source repository URL was supplied with the project artifacts. The verified walkthrough link is provided below without inventing a repository location.</p>
+          <div class="link-list"><a class="link-button glass-effect" href="https://youtu.be/4TVgfUjZwM4" target="_blank" rel="noopener noreferrer">Watch project walkthrough</a></div>
+        </div></section>
+      </main>
+
+      <div class="footer-text">Project By <a href="https://www.linkedin.com/in/bipin-chowdary8055/" target="_blank" rel="noopener noreferrer">Bipin Chowdary</a> All rights reserved till <span class="bow" id="hidden-icon">⋈</span></div>
+      <button class="scroll-top" type="button" aria-label="Scroll to top"><span aria-hidden="true">↑</span></button>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
